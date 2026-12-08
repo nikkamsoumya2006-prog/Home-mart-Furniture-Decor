@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeMart — Furniture &amp; Decor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="top-banner">
+    <span>✨ Festive &amp; Seasonal Collection: Up to 25% off solid wood Living Room &amp; Dining essentials</span>
+    <span class="task-tag">WD-EC-004 · HomeMart</span>
+  </div>
+
+  <!-- Main Header & Category Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand-logo" onclick="navigateTo('home')">
+        <span class="logo-mark">🏠</span>
+        <span>
+          <strong>HOME</strong><span class="gold-text">MART</span>
+          <small>Furniture &amp; Decor</small>
+        </span>
+      </button>
+
+      <div class="search-box">
+        <input type="text" id="globalSearch" placeholder="Search sofas, beds, dining tables, lamps..." />
+        <button id="searchBtn" class="btn btn-primary btn-sm">Search</button>
+      </div>
+
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="shop">Products</button>
+        <button class="nav-link" data-page="about">About Us</button>
+        <button class="nav-link" data-page="contact">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-action" onclick="navigateTo('account')" title="User Account &amp; Wishlist">
+          👤 <span id="headerUserLabel">Account</span>
+        </button>
+        <button class="icon-action" onclick="navigateTo('auth')" title="Login / Register">
+          🔐 Auth
+        </button>
+        <button class="icon-action cart-btn" onclick="navigateTo('cart')" title="Shopping Cart">
+          🛒 Cart <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Sub-Bar -->
+    <div class="category-bar">
+      <div class="category-inner" id="categorySubBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HOME PAGE -->
+    <section id="page-home" class="page active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="pill">Warm · Comfortable · Homely</span>
+          <h1>Crafted Furniture for Living, Dining &amp; Inspired Spaces</h1>
+          <p>
+            Explore solid teak and oak furniture, plush sectionals, ergonomic workspaces, and warm decor
+            designed to bring timeless comfort into every room.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="navigateTo('shop')">Explore Collection</button>
+            <button class="btn btn-outline" onclick="filterByCategory('Living Room')">Shop Living Room</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-showcase-card">
+            <div class="showcase-emoji">🛋️</div>
+            <h3>Heritage Lounge Sectional</h3>
+            <p>Kiln-dried hardwood frame · Linen weave</p>
+            <div class="price-highlight">₹42,999 <span class="strike">₹54,999</span></div>
+            <button class="btn btn-gold btn-sm" onclick="openProductDetail(1)">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Overview -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Shop by Room &amp; Category</h2>
+          <button class="link-btn" onclick="navigateTo('shop')">View All Products →</button>
+        </div>
+        <div class="category-grid" id="homeCategoryGrid"></div>
+      </div>
+
+      <!-- Featured Collections -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Featured Collections &amp; Seasonal Offers</h2>
+          <span class="offer-tag">Seasonal Offer: Extra 10% on orders above ₹25,000</span>
+        </div>
+        <div class="product-grid" id="featuredProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. PRODUCT LISTING PAGE -->
+    <section id="page-shop" class="page">
+      <div class="section-head">
+        <div>
+          <h2>Furniture &amp; Decor Catalog</h2>
+          <p class="muted">Filter by category, price range, material, color, or brand</p>
+        </div>
+        <span id="resultCountText" class="pill"></span>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filter-panel card">
+          <h3>Filters</h3>
+          <label>Category
+            <select id="filterCategory">
+              <option value="ALL">All Categories</option>
+              <option value="Living Room">Living Room</option>
+              <option value="Bedroom">Bedroom</option>
+              <option value="Dining & Kitchen">Dining &amp; Kitchen</option>
+              <option value="Office & Decor">Office &amp; Decor</option>
+            </select>
+          </label>
+
+          <label>Max Price: <strong id="priceRangeLabel">₹1,00,000</strong>
+            <input type="range" id="filterMaxPrice" min="1000" max="100000" step="1000" value="100000" />
+          </label>
+
+          <label>Material
+            <select id="filterMaterial">
+              <option value="ALL">All Materials</option>
+              <option value="Solid Teak Wood">Solid Teak Wood</option>
+              <option value="Oak & Veneer">Oak &amp; Veneer</option>
+              <option value="Fabric & Wood">Fabric &amp; Wood</option>
+              <option value="Metal & Wood">Metal &amp; Wood</option>
+              <option value="Brass & Ceramic">Brass &amp; Ceramic</option>
+            </select>
+          </label>
+
+          <label>Color
+            <select id="filterColor">
+              <option value="ALL">All Colors</option>
+              <option value="Warm Walnut">Warm Walnut</option>
+              <option value="Cream Beige">Cream Beige</option>
+              <option value="Honey Oak">Honey Oak</option>
+              <option value="Espresso Brown">Espresso Brown</option>
+              <option value="Antique Gold">Antique Gold</option>
+            </select>
+          </label>
+
+          <label>Brand
+            <select id="filterBrand">
+              <option value="ALL">All Brands</option>
+              <option value="HomeMart Heritage">HomeMart Heritage</option>
+              <option value="NordicNest">NordicNest</option>
+              <option value="TimberCraft">TimberCraft</option>
+              <option value="LuminaHome">LuminaHome</option>
+            </select>
+          </label>
+
+          <button id="resetFiltersBtn" class="btn btn-soft full-width">Reset Filters</button>
+        </aside>
+
+        <div class="product-grid" id="catalogProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. PRODUCT DETAIL PAGE -->
+    <section id="page-detail" class="page">
+      <button class="link-btn back-btn" onclick="navigateTo('shop')">← Back to Product Listing</button>
+      <div id="productDetailView" class="card detail-card"></div>
+
+      <!-- Reviews & Ratings (Bonus) -->
+      <div class="card section-block">
+        <h3>Customer Reviews &amp; Ratings</h3>
+        <div id="reviewsList" class="reviews-list"></div>
+        <form id="reviewForm" class="form-grid">
+          <label>Your Name
+            <input type="text" id="reviewAuthor" placeholder="Ananya Rao" required />
+          </label>
+          <label>Rating
+            <select id="reviewRating">
+              <option value="5">★★★★★ (5.0)</option>
+              <option value="4">★★★★☆ (4.0)</option>
+              <option value="3">★★★☆☆ (3.0)</option>
+            </select>
+          </label>
+          <label class="span-2">Review Comment
+            <input type="text" id="reviewText" placeholder="Sturdy wood finish and comfortable cushions..." required />
+          </label>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+
+      <!-- Related Products (Bonus) -->
+      <div class="section-block">
+        <h3>Related Products</h3>
+        <div class="product-grid" id="relatedProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. SHOPPING CART PAGE -->
+    <section id="page-cart" class="page">
+      <h2>Shopping Cart</h2>
+      <div class="two-col-layout">
+        <div class="card" id="cartItemsContainer"></div>
+        <div class="card summary-card" id="cartSummaryContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. CHECKOUT PAGE -->
+    <section id="page-checkout" class="page">
+      <h2>Checkout &amp; Delivery</h2>
+      <div class="two-col-layout">
+        <form id="checkoutForm" class="card form-stack">
+          <h3>Shipping Details</h3>
+          <label>Full Name
+            <input type="text" id="chkName" required />
+          </label>
+          <label>Street Address
+            <input type="text" id="chkAddress" required />
+          </label>
+          <div class="form-row-2">
+            <label>City
+              <input type="text" id="chkCity" required />
+            </label>
+            <label>PIN Code
+              <input type="text" id="chkZip" pattern="[0-9]{6}" placeholder="560001" required />
+            </label>
+          </div>
+
+          <h3>Delivery Date &amp; Option (Bonus)</h3>
+          <div class="form-row-2">
+            <label>Preferred Delivery Date
+              <input type="date" id="chkDeliveryDate" required />
+            </label>
+            <label>Delivery Speed
+              <select id="chkDeliverySpeed">
+                <option value="Standard White-Glove (Free)">Standard White-Glove (Free)</option>
+                <option value="Priority Scheduled Setup (₹999)">Priority Scheduled Setup (₹999)</option>
+              </select>
+            </label>
+          </div>
+
+          <h3>Payment Method</h3>
+          <label>Select Payment Method
+            <select id="chkPayment">
+              <option value="UPI / Instant Pay">UPI / Instant Pay</option>
+              <option value="Credit / Debit Card">Credit / Debit Card</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+          </label>
+
+          <button type="submit" class="btn btn-primary full-width">Place Order</button>
+        </form>
+
+        <div class="card summary-card" id="checkoutSummary"></div>
+      </div>
+    </section>
+
+    <!-- 6. USER ACCOUNT PAGE (Profile, Orders, Addresses, Wishlist, Simulated Tracking) -->
+    <section id="page-account" class="page">
+      <div class="section-head">
+        <div>
+          <h2>My Account</h2>
+          <p class="muted" id="accountSubtitle">Manage profile, wishlist, addresses, and orders</p>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="navigateTo('auth')">Switch / Login Account</button>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="card">
+          <h3>Profile &amp; Saved Address</h3>
+          <p><strong>Name:</strong> <span id="accName"></span></p>
+          <p><strong>Email:</strong> <span id="accEmail"></span></p>
+          <p><strong>Default Address:</strong> <span id="accAddress"></span></p>
+        </div>
+
+        <div class="card">
+          <h3>Wishlist (<span id="wishlistCount">0</span>)</h3>
+          <div id="wishlistContainer" class="wishlist-list"></div>
+        </div>
+      </div>
+
+      <div class="card section-block">
+        <h3>Order History &amp; Simulated Order Tracking</h3>
+        <div id="ordersContainer"></div>
+      </div>
+    </section>
+
+    <!-- 7. LOGIN / REGISTER PAGE -->
+    <section id="page-auth" class="page">
+      <div class="auth-wrapper card">
+        <div class="auth-toggle">
+          <button id="showLoginTab" class="btn btn-primary">Login</button>
+          <button id="showRegisterTab" class="btn btn-soft">Register</button>
+        </div>
+
+        <form id="loginPageForm" class="form-stack">
+          <h3>Welcome Back to HomeMart</h3>
+          <label>Email Address
+            <input type="email" id="authLoginEmail" placeholder="you@example.com" required />
+          </label>
+          <label>Password
+            <input type="password" id="authLoginPass" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Sign In</button>
+        </form>
+
+        <form id="registerPageForm" class="form-stack hidden">
+          <h3>Create HomeMart Account</h3>
+          <label>Full Name
+            <input type="text" id="authRegName" placeholder="Vikram Deshmukh" required />
+          </label>
+          <label>Email Address
+            <input type="email" id="authRegEmail" placeholder="vikram@example.com" required />
+          </label>
+          <label>Password
+            <input type="password" id="authRegPass" placeholder="Create password" required />
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Register Account</button>
+        </form>
+
+        <div id="authFeedback" class="feedback-msg hidden"></div>
+      </div>
+    </section>
+
+    <!-- 8. ABOUT US PAGE -->
+    <section id="page-about" class="page">
+      <div class="card about-card">
+        <span class="pill">Our Story &amp; Craftsmanship</span>
+        <h2>Warmth, Precision &amp; Sustainable Living</h2>
+        <p>
+          Founded under the HomeMart initiative, we partner with skilled woodworkers and furniture artisans
+          to craft enduring pieces for living rooms, bedrooms, dining spaces, and home offices.
+        </p>
+        <div class="three-col-grid">
+          <div class="info-box">
+            <h4>🪵 Master Craftsmanship</h4>
+            <p>Mortise-and-tenon joinery, hand-rubbed natural oils, and ergonomic proportions built for years of daily use.</p>
+          </div>
+          <div class="info-box">
+            <h4>🌿 Sustainable Sourcing</h4>
+            <p>Responsibly harvested timber, low-VOC finishes, and recyclable packaging aligned with eco-conscious homes.</p>
+          </div>
+          <div class="info-box">
+            <h4>🏡 Homely Comfort</h4>
+            <p>Thoughtful silhouettes and inviting textures that turn every house into a calm, welcoming sanctuary.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT US PAGE -->
+    <section id="page-contact" class="page">
+      <div class="two-col-layout">
+        <div class="card form-stack">
+          <h3>Store Locator &amp; Hours</h3>
+          <p><strong>Flagship Showroom:</strong> 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038</p>
+          <p><strong>Opening Hours:</strong> Mon – Sun, 10:00 AM – 8:30 PM</p>
+          <p><strong>Customer Care Phone:</strong> +91 80 4123 7890</p>
+          <p><strong>Email:</strong> care@homemart-decor.in</p>
+        </div>
+
+        <form id="contactForm" class="card form-stack">
+          <h3>Send Us a Message</h3>
+          <label>Your Name
+            <input type="text" id="contactName" required />
+          </label>
+          <label>Email Address
+            <input type="email" id="contactEmail" required />
+          </label>
+          <label>Message
+            <textarea id="contactMessage" rows="4" placeholder="Ask about custom sizes, bulk orders, or delivery..." required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <div id="contactStatus" class="feedback-msg hidden"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>HOMEMART</strong> · Furniture &amp; Decor
+        <p class="muted">Task WD-EC-004 · Data Alcott Systems · freeinternships.in</p>
+      </div>
+      <div class="footer-links">
+        <button onclick="navigateTo('home')">Home</button>
+        <button onclick="navigateTo('shop')">Products</button>
+        <button onclick="navigateTo('about')">About Us</button>
+        <button onclick="navigateTo('contact')">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
